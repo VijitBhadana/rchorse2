@@ -1,0 +1,303 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+
+  --color-shred: var(--shred);
+  --color-shred-foreground: var(--shred-foreground);
+  --color-fat: var(--fat);
+  --color-fat-foreground: var(--fat-foreground);
+  --color-energy: var(--energy);
+  --color-energy-foreground: var(--energy-foreground);
+  --color-pump: var(--pump);
+  --color-pump-foreground: var(--pump-foreground);
+  --color-ice: var(--ice);
+  --color-ice-foreground: var(--ice-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Luxury pharma palette: pure white base + warm cream surfaces, crimson brand ink */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.32 0.14 25);            /* deep crimson used as ink */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.04 25);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.04 25);
+
+  --primary: oklch(0.42 0.16 25);                /* brand crimson */
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: oklch(0.985 0.008 80);            /* warm cream */
+  --secondary-foreground: oklch(0.32 0.14 25);
+
+  --muted: oklch(0.975 0.01 80);                 /* soft cream */
+  --muted-foreground: oklch(0.48 0.06 30);
+
+  --accent: oklch(0.96 0.02 75);                 /* champagne tint */
+  --accent-foreground: oklch(0.32 0.14 25);
+
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.99 0.002 250);
+
+  --border: oklch(0.93 0.01 60);
+  --input: oklch(0.93 0.01 60);
+  --ring: oklch(0.42 0.16 25);
+
+  /* Brand */
+  --brand: oklch(0.42 0.16 25);          /* deep crimson from logo */
+  --brand-foreground: oklch(1 0 0);
+
+  /* Luxury accents — crimson + cream only, no black/grey */
+  --gold: oklch(0.78 0.1 60);            /* warm champagne tinted toward crimson */
+  --gold-foreground: oklch(0.32 0.14 25);
+  --ink: oklch(0.32 0.14 25);            /* crimson ink replaces near-black */
+  --cream: oklch(0.985 0.008 80);        /* warm cream */
+
+  /* Product accent colors */
+  --shred: oklch(0.7 0.24 350);          /* hot pink */
+  --shred-foreground: oklch(1 0 0);
+  --fat: oklch(0.6 0.24 25);             /* deep red */
+  --fat-foreground: oklch(1 0 0);
+  --energy: oklch(0.72 0.19 55);         /* orange */
+  --energy-foreground: oklch(1 0 0);
+  --pump: oklch(0.5 0.25 305);           /* royal purple */
+  --pump-foreground: oklch(1 0 0);
+  --ice: oklch(0.58 0.2 245);            /* electric blue */
+  --ice-foreground: oklch(1 0 0);
+
+  --chart-1: var(--shred);
+  --chart-2: var(--fat);
+  --chart-3: var(--energy);
+  --chart-4: var(--pump);
+  --chart-5: oklch(0.6 0.18 220);
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.32 0.14 25);
+  --sidebar-primary: oklch(0.42 0.16 25);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.985 0.008 80);
+  --sidebar-accent-foreground: oklch(0.32 0.14 25);
+  --sidebar-border: oklch(0.93 0.01 60);
+  --sidebar-ring: oklch(0.42 0.16 25);
+}
+
+.dark {
+  --background: oklch(0.12 0.01 260);
+  --foreground: oklch(0.98 0.003 250);
+  --card: oklch(0.16 0.012 260);
+  --card-foreground: oklch(0.98 0.003 250);
+  --popover: oklch(0.16 0.012 260);
+  --popover-foreground: oklch(0.98 0.003 250);
+  --primary: oklch(0.98 0.003 250);
+  --primary-foreground: oklch(0.16 0.012 260);
+  --secondary: oklch(0.22 0.012 260);
+  --secondary-foreground: oklch(0.98 0.003 250);
+  --muted: oklch(0.22 0.012 260);
+  --muted-foreground: oklch(0.7 0.012 260);
+  --accent: oklch(0.22 0.012 260);
+  --accent-foreground: oklch(0.98 0.003 250);
+  --destructive: oklch(0.7 0.19 25);
+  --destructive-foreground: oklch(0.98 0.003 250);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.6 0.18 320);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Luxury pharma backgrounds */
+.hex-pattern {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, oklch(0.97 0.025 75 / 0.55), transparent 60%),
+    radial-gradient(ellipse 700px 400px at 90% 110%, oklch(0.95 0.03 25 / 0.35), transparent 60%),
+    radial-gradient(ellipse 500px 300px at 50% 50%, oklch(0.99 0.005 80 / 0.6), transparent 70%);
+}
+
+.hex-pattern-soft {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, oklch(0.985 0.008 80) 0%, #ffffff 100%);
+}
+
+.luxe-surface {
+  background:
+    radial-gradient(ellipse 600px 300px at 20% 0%, oklch(0.97 0.02 75 / 0.4), transparent 60%),
+    radial-gradient(ellipse 500px 250px at 100% 100%, oklch(0.95 0.03 25 / 0.25), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, oklch(0.985 0.005 80) 100%);
+}
+
+.gold-line {
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+  height: 1px;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, oklch(0.55 0.13 60) 0%, oklch(0.78 0.12 85) 50%, oklch(0.55 0.13 60) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-ink {
+  background: linear-gradient(180deg, oklch(0.18 0.012 260) 0%, oklch(0.35 0.02 260) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shadow-luxe {
+  box-shadow:
+    0 1px 2px oklch(0.42 0.16 25 / 0.05),
+    0 20px 40px -20px oklch(0.42 0.16 25 / 0.15),
+    0 60px 100px -40px oklch(0.42 0.16 25 / 0.18);
+}
+
+.ring-gold {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--gold) 50%, transparent);
+}
+
+/* Glow utilities (per accent) */
+.glow-shred  { box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--shred)  50%, transparent); }
+.glow-fat    { box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--fat)    50%, transparent); }
+.glow-energy { box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--energy) 50%, transparent); }
+.glow-pump   { box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--pump)   55%, transparent); }
+.glow-ice    { box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--ice)    50%, transparent); }
+
+.shadow-elegant {
+  box-shadow:
+    0 1px 2px oklch(0.42 0.16 25 / 0.05),
+    0 10px 30px -12px oklch(0.42 0.16 25 / 0.15);
+}
+
+.text-gradient-luxury {
+  background: linear-gradient(120deg, oklch(0.32 0.14 25) 0%, oklch(0.55 0.18 25) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float { animation: float-slow 6s ease-in-out infinite; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.7s ease-out both; }
+
+.hover-lift {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+.hover-lift:hover { transform: translateY(-4px); }
+
+.product-img {
+  transition: transform 600ms cubic-bezier(.2,.7,.2,1);
+}
+.group:hover .product-img { transform: scale(1.06); }
+
+/* Premium marquee */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+  width: max-content;
+}
+
+/* Premium glass surface */
+.glass-luxe {
+  background: linear-gradient(180deg, oklch(1 0 0 / 0.85), oklch(0.985 0.008 80 / 0.7));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in oklab, var(--gold) 25%, transparent);
+}
+
+/* Subtle shimmer for premium accents */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-gold {
+  background: linear-gradient(90deg, var(--gold) 0%, oklch(0.92 0.08 85) 50%, var(--gold) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
